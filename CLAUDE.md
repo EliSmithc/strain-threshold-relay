@@ -9,7 +9,7 @@ Sense wind load on the driveway gate with a strain gauge. When force is too high
 - Signal chain: strain gauge -> HX711 or ADS1220 -> ESP32 -> relay into the operator's open / hold-open input.
 
 ## Firmware
-- MicroPython on ESP32 (Eli knows Python).
+- MicroPython on ESP32.
 - Safety logic runs locally on the MCU and must not depend on network.
 - Optional backend later: Home Assistant / InfluxDB for logging.
 

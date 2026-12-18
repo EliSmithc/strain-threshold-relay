@@ -79,7 +79,7 @@ def face(ytop,title,l1,l2,col,note):
         a(f'<rect x="{x+gw+45}" y="{cy-10}" width="40" height="20" fill="#222" fill-opacity="0.15" stroke="#555"/>')
         a(f'<line x1="{x+gw+85}" y1="{cy-3}" x2="{x+gw+170}" y2="{cy-3}" stroke="#2a7" stroke-width="2"/>')
         a(f'<line x1="{x+gw+85}" y1="{cy+3}" x2="{x+gw+170}" y2="{cy+3}" stroke="#2a7" stroke-width="2"/>')
-        a(f'<text x="{x+gw+175}" y="{cy+5}" font-size="12">{lab}-a, {lab}-b → breadboard</text>')
+        a(f'<text x="{x+gw+175}" y="{cy+5}" font-size="12">{lab}-1, {lab}-2 → breadboard</text>')
         a(f'<text x="{x-8}" y="{cy+5}" text-anchor="end" font-weight="bold">{lab}</text>')
     a(f'<text x="{gx+150}" y="{ytop+18}" font-size="12" fill="#444">{note}</text>')
     # width dim
@@ -95,7 +95,7 @@ yb2=face(680,'3. Bottom face (seen from above, as if the bar were glass)','C1','
 # ---------- Panel 4: zig-zag orientation callout & bridge
 y4=yb2+60
 a(f'<text x="30" y="{y4}" font-size="17" font-weight="bold">4. Bridge rows on the breadboard</text>')
-rows=[('Row 1','T1-a + C2-a','E+'),('Row 2','T1-b + C1-a','A+'),('Row 3','C2-b + T2-a','A−'),('Row 4','C1-b + T2-b','E−')]
+rows=[('Row 10','T1-1 + C2-1','E+'),('Row 14','T1-2 + C1-1','A+'),('Row 18','C2-2 + T2-1','A−'),('Row 22','C1-2 + T2-2','E−')]
 for i,(r,w,h) in enumerate(rows):
     yy=y4+15+i*24
     a(f'<rect x="40" y="{yy}" width="340" height="20" fill="#f3f3f3" stroke="#bbb"/>')

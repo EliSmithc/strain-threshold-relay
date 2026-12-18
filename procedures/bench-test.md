@@ -52,7 +52,7 @@ See the diagram above for all measurements.
 
 ### Glue the gauges
 
-![BF350-3AA strain gauges lued to aluminum bar](../photos/gauges-mounted-top.jpeg)
+![BF350-3AA strain gauges glued to aluminum bar](../photos/gauges-mounted-top.jpeg)
 
 The gauge is the thin film with the zig-zag foil pattern (the *grid*). The zig-zag lines must run **along the length of the bar**, the direction the bar stretches. Check this before gluing: the long lines of the zig-zag should point toward the clamp and the free end.
 
@@ -62,7 +62,7 @@ The gauge is the thin film with the zig-zag foil pattern (the *grid*). The zig-z
 8. Flip the bar and do C1 and C2 on the bottom face, directly under T1 and T2.
 9. Wait a few minutes, then peel the tape off slowly, pulling back along the bar (not straight up).
 
-Labels: **T1, T2** on top (stretched, "tension," when the weight pulls down), **C1, C2** underneath (squeezed, "compression"). Write the labels on the bar with a marker.
+Labels: **T1, T2** on top (stretched, "tension," when the weight pulls down), **C1, C2** underneath (squeezed, "compression").
 
 ### Protect the leads
 
@@ -70,7 +70,7 @@ The gauge leads are thin and break easily, and aluminum conducts electricity, so
 
 10. Put a strip of electrical or Kapton tape on the bar just past the end of each gauge's leads. This is an insulating pad.
 11. Solder each gauge lead to a longer jumper wire or piece of hookup wire, with the joint sitting on the tape pad. Then tape over the joints and the wires on the bar, so a tug on a wire pulls on the tape, not the gauge.
-12. Label the far ends of the wires (T1-a, T1-b, C1-a and so on). Each gauge has 2 wires, and it doesn't matter which one is "a."
+12. Label the far ends of the wires (T1-1, T1-2, C1-1 and so on). Each gauge has 2 wires, and it doesn't matter which one is "1."
 13. Let the glue cure for the full 24 h before taking readings.
 
 ## 2. Multimeter checks
@@ -82,14 +82,18 @@ Before wiring the bridge:
 | Each gauge, lead to lead | 350 Ω ± 1 Ω, and the same as before bonding |
 | Each lead to the bar (metal bar only) | Open circuit / > 20 MΩ. Anything lower means a short through the glue. |
 
-Build the bridge on the breadboard. Each breadboard row of 5 holes is connected inside, so wires plugged into the same row are joined. That way nothing needs soldering, and mistakes are easy to fix.
+Build the bridge on the breadboard. Each numbered breadboard row of 5 holes (a–e) is connected inside, so wires plugged into the same row are joined. That way nothing needs soldering, and mistakes are easy to fix.
 
-| Breadboard row | Plug in | Later goes to HX711 |
+![Stage A wiring: gauges to breadboard rows to HX711 to ESP32](../diagrams/breadboard-stage-a.png)
+
+*Each gauge's 2 wires go into 2 different rows. Rows 10, 14, 18 and 22 become the 4 corners of the bridge (E+, A+, A−, E−). Leaving 3 empty rows between them keeps the wires from touching. For now, plug in only the gauge wires (holes a and b). The jumpers to the HX711 come in section 3.*
+
+| Breadboard row | Gauge wires | Later goes to HX711 |
 |---|---|---|
-| Row 1 | T1-a, C2-a | E+ |
-| Row 2 | T1-b, C1-a | A+ |
-| Row 3 | C2-b, T2-a | A- |
-| Row 4 | C1-b, T2-b | E- |
+| Row 10 | T1-1, C2-1 | E+ |
+| Row 14 | T1-2, C1-1 | A+ |
+| Row 18 | C2-2, T2-1 | A- |
+| Row 22 | C1-2, T2-2 | E- |
 
 So the two paths are **E+** → T1 → **A+** → C1 → **E-** and **E+** → C2 → **A-** → T2 → **E-**. Each path has one top gauge and one bottom gauge, in opposite order. That's what makes the bending signal add up instead of cancel.
 
@@ -105,9 +109,11 @@ The 4 corner readings being equal is the bridge balance check. If one is off, a 
 
 ## 3. Wire to the HX711 and ESP32
 
+Follow the right half of the stage A diagram in section 2: one jumper from hole e of each corner row to the HX711, then 4 jumpers from the HX711 to the ESP32.
+
 | HX711 | Goes to |
 |---|---|
-| E+, E-, A+, A- | Bridge, as above |
+| E+, A+, A-, E- | Breadboard rows 10, 14, 18, 22 |
 | VCC | ESP32 3V3 |
 | GND | ESP32 GND |
 | DT | ESP32 GPIO25 |
@@ -201,7 +207,11 @@ When it's done, cover the gauges and solder joints with silicone RTV. Re-check t
 
 ## 8. Power and relay (stage B)
 
-Wiring: wiring.md, stage B. The relay contacts drive an LED or a meter, never the operator, on the bench.
+The relay contacts drive an LED or a meter, never the operator, on the bench.
+
+![Stage B wiring: battery, fuse, buck converter, ESP32 and relay with test LED](../diagrams/power-relay-stage-b.png)
+
+*Red is +, black is ground. The battery feeds the buck converter through the fuse, and the buck's 5 V output powers the ESP32 and the relay board. GPIO27 switches the relay. When the relay clicks on, COM and NO connect and the LED lights. The HX711 and gauges stay wired as in stage A.*
 
 1. **Buck output.** Supply → fuse → buck IN, nothing on the output. Meter OUT+ to OUT-. Pass: 4.9–5.2 V.
 2. **Run from the buck.** Unplug USB. Connect buck OUT to ESP32 5V/GND. Pass: the ESP32 power LED is on, and with USB plugged in later (buck OUT+ disconnected), `bench.check(W2)` still passes. Calibration doesn't change with the supply because the HX711 runs ratiometric from the ESP32's 3.3 V regulator.

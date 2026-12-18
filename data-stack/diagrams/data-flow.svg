@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="640" viewBox="0 0 1460 640" font-family="Helvetica, Arial, sans-serif" font-size="14" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d62828"/></marker></defs>
+<rect width="1460" height="640" fill="white"/>
+<text x="730.0" y="32" text-anchor="middle" font-size="21" font-weight="bold">How a reading travels from the gate to your graphs</text>
+<text x="730.0" y="55" text-anchor="middle" fill="#666">Left: the safety part, which works with no network. Right: the optional Docker stack, which only records and shows data.</text>
+<rect x="20" y="75" width="430" height="545" rx="12" fill="#fdf3e6" stroke="#c77d1a" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="34" y="99" font-weight="bold" fill="#c77d1a">AT THE GATE  (works with Wi-Fi off)</text>
+<rect x="480" y="75" width="960" height="545" rx="12" fill="#eaf2fb" stroke="#2f6fb3" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="494" y="99" font-weight="bold" fill="#2f6fb3">HOME SERVER OR RASPBERRY PI  (Docker, optional)</text>
+<rect x="50" y="115" width="170" height="80" rx="8" fill="#fff" stroke="#c77d1a" stroke-width="2"/>
+<text x="135.0" y="139" text-anchor="middle" font-weight="bold" font-size="15">Strain gauges</text>
+<text x="135.0" y="159" text-anchor="middle" font-size="12.5" fill="#444">metal bends a tiny bit,</text>
+<text x="135.0" y="176" text-anchor="middle" font-size="12.5" fill="#444">resistance changes</text>
+<rect x="250" y="115" width="170" height="80" rx="8" fill="#fff" stroke="#c77d1a" stroke-width="2"/>
+<text x="335.0" y="139" text-anchor="middle" font-weight="bold" font-size="15">HX711</text>
+<text x="335.0" y="159" text-anchor="middle" font-size="12.5" fill="#444">turns that change</text>
+<text x="335.0" y="176" text-anchor="middle" font-size="12.5" fill="#444">into a number</text>
+<rect x="130" y="265" width="210" height="110" rx="8" fill="#fff" stroke="#c77d1a" stroke-width="2"/>
+<text x="235.0" y="289" text-anchor="middle" font-weight="bold" font-size="15">ESP32</text>
+<text x="235.0" y="309" text-anchor="middle" font-size="12.5" fill="#444">reads ~10 times a second</text>
+<text x="235.0" y="326" text-anchor="middle" font-size="12.5" fill="#444">decides "too much force?"</text>
+<text x="235.0" y="343" text-anchor="middle" font-size="12.5" fill="#444">bundles 1 message</text>
+<text x="235.0" y="360" text-anchor="middle" font-size="12.5" fill="#444">per second to send</text>
+<rect x="50" y="470" width="170" height="95" rx="8" fill="#fdecea" stroke="#d62828" stroke-width="2"/>
+<text x="135.0" y="494" text-anchor="middle" font-weight="bold" font-size="15">Relay → gate opens</text>
+<text x="135.0" y="514" text-anchor="middle" font-size="12.5" fill="#444">decided right here,</text>
+<text x="135.0" y="531" text-anchor="middle" font-size="12.5" fill="#444">on every raw reading,</text>
+<text x="135.0" y="548" text-anchor="middle" font-size="12.5" fill="#444">no server involved</text>
+<rect x="250" y="470" width="170" height="95" rx="8" fill="#fff" stroke="#888" stroke-width="2"/>
+<text x="335.0" y="494" text-anchor="middle" font-weight="bold" font-size="15">Wi-Fi</text>
+<text x="335.0" y="514" text-anchor="middle" font-size="12.5" fill="#444">if Wi-Fi or server is down,</text>
+<text x="335.0" y="531" text-anchor="middle" font-size="12.5" fill="#444">the message is skipped;</text>
+<text x="335.0" y="548" text-anchor="middle" font-size="12.5" fill="#444">the gate is still safe</text>
+<path d="M220,155 L248,155" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M335,195 L335,225 L270,225 L270,263" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="345" y="222" text-anchor="start" font-size="12" fill="#333" font-style="italic">~10 numbers/s</text>
+<path d="M170,375 L140,468" fill="none" stroke="#d62828" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="128" y="430" text-anchor="end" font-size="12" fill="#d62828" font-style="italic">trip!</text>
+<path d="M300,375 L330,468" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="560" y="265" width="220" height="110" rx="8" fill="#fff" stroke="#2f6fb3" stroke-width="2"/>
+<text x="670.0" y="289" text-anchor="middle" font-weight="bold" font-size="15">Mosquitto</text>
+<text x="670.0" y="309" text-anchor="middle" font-size="12.5" fill="#444">the post office</text>
+<text x="670.0" y="326" text-anchor="middle" font-size="12.5" fill="#444">copies each message to</text>
+<text x="670.0" y="343" text-anchor="middle" font-size="12.5" fill="#444">everyone subscribed</text>
+<text x="670.0" y="360" text-anchor="middle" font-size="12.5" fill="#444">stores nothing</text>
+<path d="M420,517 L455,517 L455,320 L558,320" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="492" y="405" text-anchor="start" font-size="12" fill="#333" font-style="italic">1 bundle/s:</text>
+<text x="492" y="420" text-anchor="start" font-size="12" fill="#333" font-style="italic">avg kg + peak kg</text>
+<text x="492" y="435" text-anchor="start" font-size="12" fill="#333" font-style="italic">topic gate/force</text>
+<text x="492" y="450" text-anchor="start" font-size="12" fill="#333" font-style="italic">+ gate/event on trips</text>
+<rect x="860" y="115" width="230" height="125" rx="8" fill="#fff" stroke="#2f6fb3" stroke-width="2"/>
+<text x="975.0" y="139" text-anchor="middle" font-weight="bold" font-size="15">Telegraf</text>
+<text x="975.0" y="159" text-anchor="middle" font-size="12.5" fill="#444">the clerk</text>
+<text x="975.0" y="176" text-anchor="middle" font-size="12.5" fill="#444">subscribes to gate/*</text>
+<text x="975.0" y="193" text-anchor="middle" font-size="12.5" fill="#444">JSON → rows, adds</text>
+<text x="975.0" y="210" text-anchor="middle" font-size="12.5" fill="#444">timestamps, writes</text>
+<text x="975.0" y="227" text-anchor="middle" font-size="12.5" fill="#444">in batches</text>
+<rect x="1170" y="115" width="240" height="125" rx="8" fill="#fff" stroke="#2f6fb3" stroke-width="2"/>
+<text x="1290.0" y="139" text-anchor="middle" font-weight="bold" font-size="15">InfluxDB</text>
+<text x="1290.0" y="159" text-anchor="middle" font-size="12.5" fill="#444">the filing cabinet</text>
+<text x="1290.0" y="176" text-anchor="middle" font-size="12.5" fill="#444">keeps every reading</text>
+<text x="1290.0" y="193" text-anchor="middle" font-size="12.5" fill="#444">(can't subscribe itself:</text>
+<text x="1290.0" y="210" text-anchor="middle" font-size="12.5" fill="#444">it doesn't speak MQTT)</text>
+<rect x="1170" y="300" width="240" height="100" rx="8" fill="#fff" stroke="#2a9d3f" stroke-width="2"/>
+<text x="1290.0" y="324" text-anchor="middle" font-weight="bold" font-size="15">Grafana</text>
+<text x="1290.0" y="344" text-anchor="middle" font-size="12.5" fill="#444">the graphs you look at</text>
+<text x="1290.0" y="361" text-anchor="middle" font-size="12.5" fill="#444">asks InfluxDB for data</text>
+<text x="1290.0" y="378" text-anchor="middle" font-size="12.5" fill="#444">and draws it</text>
+<rect x="860" y="440" width="230" height="115" rx="8" fill="#fff" stroke="#8e44ad" stroke-width="2"/>
+<text x="975.0" y="464" text-anchor="middle" font-weight="bold" font-size="15">Home Assistant</text>
+<text x="975.0" y="484" text-anchor="middle" font-size="12.5" fill="#444">optional, another subscriber</text>
+<text x="975.0" y="501" text-anchor="middle" font-size="12.5" fill="#444">phone alert on a trip</text>
+<text x="975.0" y="518" text-anchor="middle" font-size="12.5" fill="#444">no ESP32 changes needed</text>
+<path d="M780,300 L820,300 L820,178 L858,178" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="826" y="250" text-anchor="start" font-size="12" fill="#333" font-style="italic">copy</text>
+<path d="M1090,178 L1168,178" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1129" y="170" text-anchor="middle" font-size="12" fill="#333" font-style="italic">writes</text>
+<path d="M1290,298 L1290,242" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="1298" y="275" text-anchor="start" font-size="12" fill="#333" font-style="italic">reads</text>
+<path d="M780,345 L820,345 L820,497 L858,497" fill="none" stroke="#333" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="826" y="430" text-anchor="start" font-size="12" fill="#333" font-style="italic">copy</text>
+<text x="960" y="600" text-anchor="middle" font-size="12.5" fill="#555">If the server is off, messages sent meanwhile are lost (Mosquitto stores nothing). The gate keeps working.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0MzBiNzVjNy1mOWUxLTRmNjYtYTNlNC1kMTI0OGFiNjhhZWMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaMx/khB69+nK1AFICjtVDZEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkNGEwYmMzMS1kMGRlLTRhYWMtOTM5Ny1mMzJmOWU2Y2ZlYzhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo8dqQJxvrEv/ZE/cLCld0iQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggpkH+Ka2TO4biJIF2Vn8EyVpCdw7PdNPdwHutGd0KyNmkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOi4YygccQyTUT42K4A2jYAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIOke3rnhnNGrIZocWtmBgA3T+Vxwx+h3tYTqNNhBRx+nZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSLbZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjQzMGI3NWM3LWY5ZTEtNGY2Ni1hM2U0LWQxMjQ4YWI2OGFlYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmI2ZGQxMTZiLTVkNmYtNGY0Ny05Y2FkLTYxZjg1NzZkYmQ1OHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCmQf4prZM7huIkgXZWfwTJWkJ3Ds90093Ae60Z3QrI2aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggOoYRS8qDa85BNfUp/0ge6V+OC14ix0/nzqwNrmnBlgCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggXO1CxMdyfCQR/mW85TDumMo3Lr+seAZAnDE5YjxNE6N0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGa0QrNqgLO96N1hWG/74fFfFrudJf+6aODM4ITbgcUjks1Uc5feU5xAYYzJOfkSsvf22DoxPDkkz0SLiHFuo+g=</c2pa:manifest></metadata></svg>

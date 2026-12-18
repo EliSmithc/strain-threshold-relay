@@ -1,3 +1,22 @@
+# macOS
 .DS_Store
+
+# Python
 __pycache__/
 *.pyc
+.venv/
+venv/
+
+# Secrets (keep .env.example tracked)
+.env
+secrets.py
+
+# Editors / IDEs
+.vscode/
+.idea/
+
+# Logs and local runtime data
+*.log
+data-stack/data/
+data-stack/**/influxdb-data/
+data-stack/**/grafana-data/

@@ -1,0 +1,83 @@
+# Gate data stack: MQTT broker -> Telegraf -> InfluxDB -> Grafana (+ optional Home Assistant)
+#
+# Start:   docker compose up -d
+# Stop:    docker compose down          (data is kept in the named volumes)
+# Logs:    docker compose logs -f telegraf
+# With Home Assistant too:  docker compose --profile ha up -d
+#
+# This stack only LOGS and SHOWS data. The ESP32 trips the relay on its own,
+# so the gate stays safe if this server is off, rebooting or broken.
+
+services:
+  mosquitto:            # MQTT "post office": the ESP32 sends readings here
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    ports:
+      - "1883:1883"     # ESP32 connects to <server-ip>:1883
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - mosquitto-data:/mosquitto/data
+      - mosquitto-log:/mosquitto/log
+
+  influxdb:             # time-series database: stores every reading with a timestamp
+    image: influxdb:2
+    restart: unless-stopped
+    ports:
+      - "8086:8086"     # web UI at http://<server-ip>:8086
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup          # first start only: creates user, org, bucket
+      DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUX_USER}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUX_PASSWORD}
+      DOCKER_INFLUXDB_INIT_ORG: ${INFLUX_ORG}
+      DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUX_BUCKET}
+      DOCKER_INFLUXDB_INIT_RETENTION: ${INFLUX_RETENTION}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN}
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+      - influxdb-config:/etc/influxdb2
+
+  telegraf:             # the "mail carrier": reads MQTT messages, writes them into InfluxDB
+    image: telegraf:latest
+    restart: unless-stopped
+    depends_on: [mosquitto, influxdb]
+    environment:
+      INFLUX_TOKEN: ${INFLUX_TOKEN}
+      INFLUX_ORG: ${INFLUX_ORG}
+      INFLUX_BUCKET: ${INFLUX_BUCKET}
+    volumes:
+      - ./telegraf/telegraf.conf:/etc/telegraf/telegraf.conf:ro
+
+  grafana:              # dashboards: graphs of force over time, trip markers
+    image: grafana/grafana-oss:latest
+    restart: unless-stopped
+    depends_on: [influxdb]
+    ports:
+      - "3000:3000"     # http://<server-ip>:3000
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD}
+      INFLUX_TOKEN: ${INFLUX_TOKEN}
+      INFLUX_ORG: ${INFLUX_ORG}
+      INFLUX_BUCKET: ${INFLUX_BUCKET}
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+
+  homeassistant:        # OPTIONAL: phone alerts, automations. Only starts with --profile ha
+    profiles: ["ha"]
+    image: ghcr.io/home-assistant/home-assistant:stable
+    restart: unless-stopped
+    network_mode: host  # HA needs this to discover devices on your home network
+    environment:
+      TZ: ${TZ}
+    volumes:
+      - homeassistant-config:/config
+
+volumes:
+  mosquitto-data:
+  mosquitto-log:
+  influxdb-data:
+  influxdb-config:
+  grafana-data:
+  homeassistant-config:

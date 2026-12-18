@@ -55,7 +55,7 @@ Which wire goes to which pin on the ESP32. Every row is one wire (or a few wires
 
 ### Bridge to HX711
 
-The 4 gauges are labeled T1, T2 (top of the bar, stretched when you hang weight) and C1, C2 (bottom, squeezed). Each gauge has 2 wires. They're soldered into a square, and the 4 corners of the square go to the HX711:
+The 4 gauges are labeled T1, T2 (top of the bar, stretched when you hang weight) and C1, C2 (bottom, squeezed). Each gauge has 2 wires. They're joined into a square on the breadboard (rows 10, 14, 18, 22), and the 4 corners of the square go to the HX711:
 
 | Corner of the square | Which gauge wires meet there | HX711 terminal |
 |---|---|---|
@@ -68,33 +68,19 @@ B+ and B- on the HX711 aren't used. Leave them empty.
 
 ### Stage A: USB only
 
-**What this shows:** The USB cable powers the ESP32. The ESP32 powers the HX711 and talks to it on two wires (pins 25 and 26). On the right, the HX711 powers the gauge square (E+ to E-) and reads its middle points (A+, A-).
+![Stage A wiring: gauges to breadboard rows to HX711 to ESP32](diagrams/breadboard-stage-a.png)
 
-Read the right side like this: power comes in at E+, splits into two paths (T1 then C1, and C2 then T2), and both paths end at E-. A+ is tapped between T1 and C1; A- is tapped between C2 and T2.
+**What this shows:** On the left, each gauge's 2 wires plug into the breadboard. Rows 10, 14, 18 and 22 become the 4 corners of the bridge. One jumper from each of those rows goes to the HX711 (E+, A+, A−, E−). On the right, 4 jumpers connect the HX711 to the ESP32 (power, ground and the two data wires on pins 25 and 26). The USB cable from your Mac powers everything.
 
-```
-  USB ── ESP32 ── 3V3 ── HX711 VCC          HX711 E+ ─┬─ T1 ─┬─ C1 ─┬─ E-
-               ├─ GND ── HX711 GND                    │   A+ ┘      │
-               ├─ G25 ── HX711 DT                     └─ C2 ─┬─ T2 ─┘
-               └─ G26 ── HX711 SCK                        A- ┘
-```
-
-That's 4 wires from the ESP32 to the HX711, and 4 wires from the HX711 to the gauges.
+That's 4 wires from the breadboard to the HX711, and 4 wires from the HX711 to the ESP32.
 
 ### Stage B: battery, buck converter, relay
 
-**What this shows:** Top half is power. The battery goes through the fuse into the buck converter's input (IN+ / IN-). The buck's output (OUT+ / OUT-) feeds 5 V to the ESP32 and to the relay board. Pin 27 on the ESP32 is the relay's on/off control.
+**What this shows:** The top half is power. The battery goes through the fuse into the buck converter's input (IN+ / IN-). The buck's output (OUT+ / OUT-) feeds 5 V to the ESP32 and to the relay board. Pin 27 on the ESP32 is the relay's on/off control.
 
-Bottom half is the "pretend gate." When the relay turns on, COM and NO connect, which completes the LED circuit and the LED lights. The 1 kΩ resistor limits the current so the LED doesn't burn out. Or skip the LED and put your multimeter on its continuity (beep) setting across COM and NO.
+The bottom right is the "pretend gate." When the relay turns on, COM and NO connect, which completes the LED circuit and the LED lights. The 1 kΩ resistor limits the current so the LED doesn't burn out. Or skip the LED and put your multimeter on its continuity (beep) setting across COM and NO.
 
-```
- M12 battery (+) ── 1 A fuse ── BUCK IN+        BUCK OUT+ ── ESP32 5V ── RELAY VCC
- M12 battery (-) ────────────── BUCK IN-        BUCK OUT- ── ESP32 GND ─ RELAY GND
-                                                ESP32 G27 ── RELAY IN
-
- Relay contacts (bench load):   5V ── COM     NO ── 1 kΩ ── LED(+)  LED(-) ── GND
-                         or:    meter on continuity across COM and NO
-```
+![Stage B wiring: battery, fuse, buck converter, ESP32 and relay with test LED](diagrams/power-relay-stage-b.png)
 
 LED(+) is the longer leg. If the LED never lights, try flipping it around.
 
